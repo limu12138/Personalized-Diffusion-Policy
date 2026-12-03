@@ -1,5 +1,5 @@
-## Tube Model Predictive Control for Robust Autonomous Navigation of Planetary Rovers via Safe Reinforcement Learning
+## Personalized driving, Diffusion policy, Bayesian preference inference, Preference-guided sampling
 
 ## Website
 
-https://limu12138.github.io/Safe-Robust-Autonomous-Navigation/
+https://limu12138.github.io/Personalized-Diffusion-Policy/
