@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="A preference-guided diffusion policy for personalized driving of crewed planetary rovers, combining multimodal action generation, Bayesian preference inference, and posterior-guided sampling.">
+  <meta name="keywords" content="personalized driving, diffusion policy, Bayesian preference inference, preference-guided sampling, planetary rover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driving Performance Preference-Guided Personalized Diffusion Policy Generation for Planetary Rovers</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+  <section class="hero paper-hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="paper-hero-card">
+          <h1 class="title is-1 publication-title">Driving Performance Preference-Guided Personalized Diffusion Policy Generation for Planetary Rovers</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="section-card">
+          <div class="section-heading">
+            <p class="section-kicker">Abstract</p>
+            <h2 class="title is-3">Abstract</h2>
+          </div>
+          <div class="content has-text-justified paper-copy">
+            <p>For personalized autonomous driving of crewed planetary rovers, a given state sometimes admits multiple feasible actions with different performance outcomes. Since drivers prioritize performance objectives differently, the policy should represent these alternatives and, on this basis, generate actions aligned with individual driving preferences.</p>
+            <p>To this end, this paper proposes a personalized diffusion policy learning method guided by preferences over four driving performance objectives: smoothness, energy efficiency, safety margin, and task progress efficiency.</p>
+            <p>First, a state-conditioned diffusion model learns a generic action prior from drivers' demonstrations to capture these alternatives, using temporal and performance consistency losses.</p>
+            <p>Next, recursive Bayesian inference estimates a joint posterior distribution over preference weights and performance increments from pairwise action comparisons, with performance differences normalized by a state-dependent performance scale. This posterior characterizes individual performance trade-offs and associated estimation uncertainty.</p>
+            <p>Finally, a guidance utility function is designed to track desired performance changes based on the generic action prior and the inferred preference posterior, with guidance strength adjusted according to posterior uncertainty. Its gradient modifies noise predictions during reverse diffusion sampling, enabling personalized action generation without driver-specific retraining of the diffusion model.</p>
+            <p>Simulation results show that the proposed method generally achieves lower performance errors in matching preferred reference actions than the baselines, improves action-sequence accuracy, and identifies preferred performance objectives from limited comparisons. Navigation tests in representative planetary scenarios further demonstrate preference-consistent trajectories and driving performance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video">
+      <div class="container is-max-desktop">
+        <div class="section-card">
+          <div class="section-heading">
+            <p class="section-kicker">Video</p>
+            <h2 class="title is-3">Video</h2>
+          </div>
+          <div class="video-shell">
+            <video controls playsinline preload="metadata" class="paper-video">
+              <source src="./static1/presentation.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="system-description">
+      <div class="container is-max-desktop">
+        <div class="section-card">
+          <div class="section-heading">
+            <p class="section-kicker">Method</p>
+            <h2 class="title is-3">Method Overview</h2>
+          </div>
+          <div class="content has-text-justified paper-copy">
+            <p>The framework connects a multimodal driving policy learned from human demonstrations with an inferred driver preference. It evaluates candidate action sequences using smoothness, energy efficiency, safety margin, and task progress efficiency.</p>
+          </div>
+          <div class="content has-text-justified paper-copy contribution-copy">
+            <ol>
+              <li><strong>Learn a generic action prior.</strong> A state-conditioned diffusion model represents multiple feasible action sequences. Temporal and performance consistency losses help preserve continuous control patterns and the performance differences among sequences.</li>
+              <li><strong>Infer driving preferences.</strong> Recursive Bayesian updates use pairwise action comparisons to estimate a joint posterior over performance preference weights and desired performance increments, including uncertainty in those estimates.</li>
+              <li><strong>Generate personalized actions.</strong> A preference guidance utility adjusts noise predictions during reverse diffusion. The same pretrained diffusion model serves different preferences without driver-specific retraining.</li>
+            </ol>
+          </div>
+          <figure class="framework-shell">
+            <img src="./static1/framework.jpg" alt="Framework showing generic diffusion policy learning, four driving performance metrics, recursive Bayesian preference inference, and posterior-guided personalized action sampling." class="framework-image">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container is-max-desktop">
+        <div class="section-card">
+          <div class="section-heading">
+            <p class="section-kicker">Experiments</p>
+            <h2 class="title is-3">Results</h2>
+          </div>
+          <div class="content has-text-justified paper-copy">
+            <p>Experiments use human driving demonstrations and unstructured-terrain navigation scenarios from RLRoverLab. The evaluation examines generic action generation, preference inference, personalized action performance, and closed-loop navigation.</p>
+          </div>
+          <div class="columns is-variable is-5 paper-cards">
+            <div class="column">
+              <article class="paper-card">
+                <h3>Generic action generation</h3>
+                <p>The diffusion prior achieves a full-sequence action RMSE of 0.2101, a first-action RMSE of 0.0409, and a performance coverage error of 0.1732. All three are lower than the corresponding results for the GM, GMM, and CVAE baselines.</p>
+              </article>
+            </div>
+            <div class="column">
+              <article class="paper-card">
+                <h3>Preference inference</h3>
+                <p>Across four simulated preference conditions, the target objective receives the largest posterior mean weight after 1–5 pairwise comparisons. Posterior estimates stabilize after 35–87 comparisons and predict choices in held-out comparisons.</p>
+              </article>
+            </div>
+            <div class="column">
+              <article class="paper-card">
+                <h3>Personalized navigation</h3>
+                <p>Posterior guidance reduces target-performance RMSE by 36.2%–59.2% relative to generic actions and achieves performance change recovery ratios of 0.961–1.082. In three representative planetary scenarios, the resulting trajectories and driving performance reflect their target preferences.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
