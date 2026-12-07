@@ -83,14 +83,23 @@
             <p class="section-kicker">Method</p>
             <h2 class="title is-3">Method Overview</h2>
           </div>
-          <div class="content has-text-justified paper-copy">
-            <p>The framework connects a multimodal driving policy learned from human demonstrations with an inferred driver preference. It evaluates candidate action sequences using smoothness, energy efficiency, safety margin, and task progress efficiency.</p>
+                    <div class="content has-text-justified paper-copy">
+            <p>
+              To this end, this paper proposes a personalized diffusion driving policy learning method for crewed planetary rovers, in which action generation is guided by performance preferences, with the overall framework shown in Fig.~\ref{fig_framework}. 
+              First, based on the diffusion model, a generic action prior is learned from demonstrations by drivers to represent the distribution of action sequences for planetary rovers. 
+              Next, driving performance preferences are recursively inferred from pairwise comparison evidence formed by actions taken before and after driver corrections.
+              Finally, the preference inference results are transformed into performance adjustment targets, which are used to guide reverse sampling from the generic diffusion prior to generate actions suited to individual driving needs.
+            </p>
+            <p>
+              The main contributions of this paper are summarized as follows:
+            </p>
           </div>
+
           <div class="content has-text-justified paper-copy contribution-copy">
             <ol>
-              <li><strong>Learn a generic action prior.</strong> A state-conditioned diffusion model represents multiple feasible action sequences. Temporal and performance consistency losses help preserve continuous control patterns and the performance differences among sequences.</li>
-              <li><strong>Infer driving preferences.</strong> Recursive Bayesian updates use pairwise action comparisons to estimate a joint posterior over performance preference weights and desired performance increments, including uncertainty in those estimates.</li>
-              <li><strong>Generate personalized actions.</strong> A preference guidance utility adjusts noise predictions during reverse diffusion. The same pretrained diffusion model serves different preferences without driver-specific retraining.</li>
+              <li>A driving preference-guided diffusion framework is proposed for the personalized driving of crewed planetary rovers, integrating a state-conditioned multimodal action prior, performance preference inference, and posterior-guided generation. It enables flexible and interpretable personalization without changing the generative network parameters.</li>
+              <li>A mechanism for recursive Bayesian preference inference and preference-guided action sampling is developed. It captures both performance trade-offs and estimation uncertainty from limited pairwise comparisons, and uses a designed guidance utility to steer reverse diffusion updates toward actions aligned with the driver's inferred preferences.</li>
+              <li>Simulations and closed-loop navigation experiments validate the proposed approach. It significantly reduces performance errors, accurately identifies target objectives from limited comparisons, and yields preference-consistent trajectories and driving behaviors, generally outperforming the baselines.</li>
             </ol>
           </div>
           <figure class="framework-shell">
