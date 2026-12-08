@@ -169,6 +169,83 @@ html {
   margin-bottom: 0.6rem;
 }
 
+.results-intro {
+  margin-bottom: 2rem;
+}
+
+.scenario-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.scenario-card {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.scenario-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.scenario-heading .title {
+  margin-bottom: 0.5rem;
+}
+
+.scenario-heading p {
+  color: #334155;
+  line-height: 1.7;
+}
+
+.scenario-number {
+  flex: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 9px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 700;
+}
+
+.scenario-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.scenario-figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+  padding: 0.7rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.scenario-figure a,
+.scenario-figure img {
+  display: block;
+  width: 100%;
+}
+
+.scenario-figure img {
+  height: auto;
+  border-radius: 8px;
+}
+
+.scenario-figure figcaption {
+  margin-top: auto;
+  padding: 0.65rem 0.35rem 0.15rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .video-shell {
   overflow: hidden;
   border-radius: 18px;
@@ -410,6 +487,10 @@ html {
 }
 
 @media screen and (max-width: 768px) {
+  .scenario-figures {
+    grid-template-columns: 1fr;
+  }
+
   .paper-hero-card,
   .section-card {
     padding: 1.2rem;

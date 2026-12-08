@@ -53,7 +53,7 @@
             <p>First, a state-conditioned diffusion model learns a generic action prior from drivers' demonstrations to capture these alternatives, using temporal and performance consistency losses.</p>
             <p>Next, recursive Bayesian inference estimates a joint posterior distribution over preference weights and performance increments from pairwise action comparisons, with performance differences normalized by a state-dependent performance scale. This posterior characterizes individual performance trade-offs and associated estimation uncertainty.</p>
             <p>Finally, a guidance utility function is designed to track desired performance changes based on the generic action prior and the inferred preference posterior, with guidance strength adjusted according to posterior uncertainty. Its gradient modifies noise predictions during reverse diffusion sampling, enabling personalized action generation without driver-specific retraining of the diffusion model.</p>
-            <p>Simulation results show that the proposed method generally achieves lower performance errors in matching preferred reference actions than the baselines, improves action-sequence accuracy, and identifies preferred performance objectives from limited comparisons. Navigation tests in representative planetary scenarios further demonstrate preference-consistent trajectories and driving performance.</p>
+            <!-- <p>Simulation results show that the proposed method generally achieves lower performance errors in matching preferred reference actions than the baselines, improves action-sequence accuracy, and identifies preferred performance objectives from limited comparisons. Navigation tests in representative planetary scenarios further demonstrate preference-consistent trajectories and driving performance.</p> -->
           </div>
         </div>
       </div>
@@ -85,8 +85,8 @@
           </div>
                     <div class="content has-text-justified paper-copy">
             <p>
-              This paper proposes a personalized diffusion driving policy learning method for crewed planetary rovers, in which action generation is guided by performance preferences. 
-              <!-- First, based on the diffusion model, a generic action prior is learned from demonstrations by drivers to represent the distribution of action sequences for planetary rovers. 
+              This paper proposes a personalized driving policy learning method for crewed planetary rovers, in which action generation is guided by performance preferences.
+              <!-- First, based on the diffusion model, a generic action prior is learned from demonstrations by drivers to represent the distribution of action sequences for planetary rovers.
               Next, driving performance preferences are recursively inferred from pairwise comparison evidence formed by actions taken before and after driver corrections.
               Finally, the preference inference results are transformed into performance adjustment targets, which are used to guide reverse sampling from the generic diffusion prior to generate actions suited to individual driving needs. -->
             </p>
@@ -97,9 +97,9 @@
 
           <div class="content has-text-justified paper-copy contribution-copy">
             <ol>
-              <li>A driving preference-guided diffusion framework is proposed for the personalized driving of crewed planetary rovers, integrating a state-conditioned multimodal action prior, performance preference inference, and posterior-guided generation. It enables flexible and interpretable personalization without changing the generative network parameters.</li>
-              <li>A mechanism for recursive Bayesian preference inference and preference-guided action sampling is developed. It captures both performance trade-offs and estimation uncertainty from limited pairwise comparisons, and uses a designed guidance utility to steer reverse diffusion updates toward actions aligned with the driver's inferred preferences.</li>
-              <li>Simulations and closed-loop navigation experiments validate the proposed approach. It significantly reduces performance errors, accurately identifies target objectives from limited comparisons, and yields preference-consistent trajectories and driving behaviors, generally outperforming the baselines.</li>
+              <li>A driving preference-guided diffusion framework is proposed for the personalized vehicle driving, integrating a state-conditioned multimodal action prior, performance preference inference, and posterior-guided generation. It enables flexible and interpretable personalization without changing the generative network parameters.</li>
+              <li>A mechanism for recursive Bayesian preference inference and personalized action sampling is developed. It captures both performance trade-offs and estimation uncertainty from limited pairwise comparisons, and uses a designed guidance utility to steer reverse diffusion updates toward actions aligned with the driver's inferred preferences.</li>
+              <li>Simulations and closed-loop navigation experiments validate the proposed approach. It significantly reduces performance errors, accurately identifies target objectives, and produces distinct driving behaviors reflecting individual preferences, generally outperforming the baselines.</li>
             </ol>
           </div>
           <figure class="framework-shell">
@@ -116,28 +116,59 @@
             <p class="section-kicker">Experiments</p>
             <h2 class="title is-3">Results</h2>
           </div>
-          <div class="content has-text-justified paper-copy">
-            <p>Experiments use human driving demonstrations and unstructured-terrain navigation scenarios from RLRoverLab. The evaluation examines generic action generation, preference inference, personalized action performance, and closed-loop navigation.</p>
+          <div class="content paper-copy results-intro">
+            <p>Simulation results show that the proposed method generally achieves lower performance errors in matching preferred reference actions than the baselines, improves action-sequence accuracy, and identifies preferred performance objectives from limited comparisons. Navigation tests in representative planetary scenarios further demonstrate preference-consistent driving trajectories and performance.</p>
           </div>
-          <div class="columns is-variable is-5 paper-cards">
-            <div class="column">
-              <article class="paper-card">
-                <h3>Generic action generation</h3>
-                <p>The diffusion prior achieves a full-sequence action RMSE of 0.2101, a first-action RMSE of 0.0409, and a performance coverage error of 0.1732. All three are lower than the corresponding results for the GM, GMM, and CVAE baselines.</p>
-              </article>
-            </div>
-            <div class="column">
-              <article class="paper-card">
-                <h3>Preference inference</h3>
-                <p>Across four simulated preference conditions, the target objective receives the largest posterior mean weight after 1–5 pairwise comparisons. Posterior estimates stabilize after 35–87 comparisons and predict choices in held-out comparisons.</p>
-              </article>
-            </div>
-            <div class="column">
-              <article class="paper-card">
-                <h3>Personalized navigation</h3>
-                <p>Posterior guidance reduces target-performance RMSE by 36.2%–59.2% relative to generic actions and achieves performance change recovery ratios of 0.961–1.082. In three representative planetary scenarios, the resulting trajectories and driving performance reflect their target preferences.</p>
-              </article>
-            </div>
+
+          <div class="scenario-list">
+            <article class="scenario-card">
+              <div class="scenario-heading">
+                <span class="scenario-number">01</span>
+                <div>
+                  <h3 class="title is-4">Navigation scenario 1</h3>
+                  <p>Starting from the same position and heading, the four personalized policies successfully reach the goal along distinct trajectories. The safety-margin policy maintains the largest minimum obstacle clearance (1.076 m), the energy-efficiency policy achieves the lowest estimated electrical energy consumption (11.81 kJ), and the task-progress-efficiency policy completes the task in the shortest time (9.8 s). The smoothness policy exhibits more gradual steering transitions and smaller terrain elevation variations.</p>
+                </div>
+              </div>
+              <div class="scenario-figures">
+                <figure class="scenario-figure">
+                <a href="./static1/demo46_seed54.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size navigation trajectories for scenario 1">
+                  <img src="./static1/demo46_seed54.png" alt="Scenario 1 terrain map showing four preference-guided rover routes from the same start to the same goal among rock obstacles." loading="lazy" decoding="async">
+                </a>
+                <figcaption>Navigation trajectories under four driving preferences in Scenario 1.</figcaption>
+                </figure>
+                <figure class="scenario-figure">
+                <a href="./static1/demo46_seed54_performance.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size driving performance curves for scenario 1">
+                  <img src="./static1/demo46_seed54_performance.png" alt="Scenario 1 time-series plots for safety margin, energy efficiency, progress efficiency, and smoothness under four driving preferences." loading="lazy" decoding="async">
+                </a>
+                <figcaption>Driving performance comparison in Scenario 1. Each personalized policy achieves the highest trajectory-averaged performance for its prioritized objective.</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- <article class="scenario-card">
+              <div class="scenario-heading">
+                <span class="scenario-number">02</span>
+                <div>
+                  <h3 class="title is-4">Navigation scenario 2</h3>
+                  <p>In a different terrain and obstacle configuration, the personalized policies continue to exhibit distinct obstacle-avoidance behaviors and driving performance characteristics. All four policies successfully complete the navigation task, with each retaining a relative advantage in its prioritized performance objective. These results demonstrate that the proposed method produces preference-consistent driving behaviors across different terrain scenarios.</p>
+                </div>
+              </div>
+              <div class="scenario-figures">
+                <figure class="scenario-figure">
+                <a href="./static1/demo60_seed63.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size navigation trajectories for scenario 2">
+                  <img src="./static1/demo60_seed63.png" alt="Scenario 2 terrain map showing four preference-guided rover routes around rock obstacles from a shared start to a shared goal." loading="lazy" decoding="async">
+                </a>
+                <figcaption>Navigation trajectories under four driving preferences in Scenario 2.</figcaption>
+                </figure>
+                <figure class="scenario-figure">
+                <a href="./static1/demo60_seed63_performance.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size driving performance curves for scenario 2">
+                  <img src="./static1/demo60_seed63_performance.png" alt="Scenario 2 time-series plots comparing safety margin, energy efficiency, progress efficiency, and smoothness under four driving preferences." loading="lazy" decoding="async">
+                </a>
+                <figcaption>
+                  Driving performance comparison in Scenario 2. Values in parentheses indicate the corresponding full-trajectory averages.</figcaption>
+                </figure>
+              </div>
+            </article> -->
           </div>
         </div>
       </div>
